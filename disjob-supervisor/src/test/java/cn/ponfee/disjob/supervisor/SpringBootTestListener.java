@@ -38,14 +38,14 @@ public class SpringBootTestListener implements ApplicationListener<ApplicationEn
         int redisPort = NetUtils.findAvailablePort(mysqlPort + 1);
         int redisSlavePort = NetUtils.findAvailablePort(redisPort + 1);
 
-        Map<String, Object> ports = ImmutableMap.of("mysql.port", mysqlPort, "redis.port", redisPort);
-        SpringUtils.addPropertySource(event.getEnvironment(), "server_test_port_config", ports);
-
         EmbeddedMysqlAndRedisServer.starter()
             .mysqlPort(mysqlPort)
             .redisMasterPort(redisPort)
             .redisSlavePort(redisSlavePort)
             .start();
+
+        Map<String, Object> ports = ImmutableMap.of("mysql.port", mysqlPort, "redis.port", redisPort);
+        SpringUtils.addPropertySource(event.getEnvironment(), "server_test_port_config", ports);
     }
 
 }

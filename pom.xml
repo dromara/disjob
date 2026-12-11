@@ -54,7 +54,7 @@
     <revision>2.2.7-SNAPSHOT</revision>
 
     <file.encoding>UTF-8</file.encoding>
-    <java.version>1.8</java.version>
+    <java.version>8</java.version>
     <project.build.sourceEncoding>${file.encoding}</project.build.sourceEncoding>
     <project.reporting.outputEncoding>${file.encoding}</project.reporting.outputEncoding>
     <maven.compiler.source>${java.version}</maven.compiler.source>
@@ -228,7 +228,7 @@
         <!-- https://www.mojohaus.org/flatten-maven-plugin/flatten-mojo.html -->
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>flatten-maven-plugin</artifactId>
-        <version>1.9.0</version>
+        <version>1.10.1</version>
         <configuration>
           <updatePomFile>true</updatePomFile>
           <flattenMode>resolveCiFriendliesOnly</flattenMode>
@@ -263,7 +263,7 @@
             <path>
               <groupId>org.projectlombok</groupId>
               <artifactId>lombok</artifactId>
-              <!-- 使用 spring-boot-dependencies 中指定的版本号 -->
+              <!-- 与 spring-boot-dependencies 中指定的版本号保持一致 -->
               <version>1.18.30</version>
             </path>
             <path>
@@ -332,7 +332,11 @@
           <redirectTestOutputToFile>true</redirectTestOutputToFile>
           <forkCount>1</forkCount>
           <reuseForks>true</reuseForks>
+          <!--suppress UnresolvedMavenProperty (jacocoArgLine)-->
           <argLine>${basicArgLine} ${compilerArgLine1} ${jacocoArgLine}</argLine>
+          <!--<includes>
+            <include>cn.ponfee.disjob.AllTestSuite</include>
+          </includes>-->
         </configuration>
       </plugin>
     </plugins>

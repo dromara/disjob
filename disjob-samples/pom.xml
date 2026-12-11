@@ -25,7 +25,7 @@
     <disjob.version>2.2.7-SNAPSHOT</disjob.version>
 
     <file.encoding>UTF-8</file.encoding>
-    <java.version>1.8</java.version>
+    <java.version>8</java.version>
     <project.build.sourceEncoding>${file.encoding}</project.build.sourceEncoding>
     <project.reporting.outputEncoding>${file.encoding}</project.reporting.outputEncoding>
     <maven.compiler.source>${java.version}</maven.compiler.source>
@@ -103,7 +103,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>flatten-maven-plugin</artifactId>
-        <version>1.9.0</version>
+        <version>1.10.1</version>
         <configuration>
           <updatePomFile>true</updatePomFile>
           <flattenMode>resolveCiFriendliesOnly</flattenMode>
@@ -132,7 +132,7 @@
   <repositories>
     <repository>
       <id>central-snapshots</id>
-      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+      <url>https://central.sonatype.com/repository/maven-snapshots</url>
       <snapshots>
         <enabled>true</enabled>
       </snapshots>

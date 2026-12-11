@@ -42,14 +42,11 @@ import java.util.Arrays;
  */
 
 /*
+@SpringBootTest
 @org.junit.runner.RunWith(org.springframework.test.context.junit4.SpringRunner.class)
-@SpringBootTest(classes = SpringBootTestApplication.class)
 */
 
-@SpringBootTest(
-    webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT,
-    classes = SpringBootTestApplication.class
-)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
 @ExtendWith(SpringExtension.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
