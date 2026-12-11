@@ -1,6 +1,6 @@
 /**
  * 通用方法封装处理
- * Copyright (c) 2019 ruoyi 
+ * Copyright (c) 2019 ruoyi
  */
 
 var startLayDate;
@@ -13,7 +13,7 @@ $(function() {
     if ($.fn.toTop !== undefined) {
         $('#scroll-up').toTop();
     }
-	
+
     // select2复选框事件绑定
     if ($.fn.select2 !== undefined) {
         $.fn.select2.defaults.set( "theme", "bootstrap" );
@@ -23,7 +23,7 @@ $(function() {
             })
         })
     }
-	
+
     // iCheck单选框及复选框事件绑定
     if ($.fn.iCheck !== undefined) {
         $(".check-box:not(.noicheck),.radio-box:not(.noicheck)").each(function() {
@@ -33,7 +33,7 @@ $(function() {
             })
         })
     }
-	
+
     // 取消回车自动提交表单
     $(document).on("keypress", ":input:not(textarea):not([type=submit])", function(event) {
         if (event.keyCode == 13) {
@@ -86,7 +86,7 @@ $(function() {
             });
         });
     }
-	
+
     // laydate time-input 时间控件绑定
     if ($(".time-input").length > 0) {
         layui.use('laydate', function () {
@@ -134,7 +134,7 @@ $(function() {
             });
         });
     }
-	
+
     // tree 关键字搜索绑定
     if ($("#keyword").length > 0) {
         $("#keyword").bind("focus", function focusKey(e) {
@@ -148,7 +148,7 @@ $(function() {
             $.tree.searchNode(e);
         }).bind("input propertychange", $.tree.searchNode);
     }
-	
+
     // tree表格树 展开/折叠
     var expandFlag;
     $("#expandAllBtn").click(function() {
@@ -161,7 +161,7 @@ $(function() {
         }
         expandFlag = expandFlag ? false: true;
     })
-	
+
     // 按下ESC按钮关闭弹层
     $('body', document).on('keyup', function(e) {
         if (e.which === 27) {
@@ -248,6 +248,7 @@ var closeItem = function(dataId){
 
 /** 创建选项卡 */
 function createMenuItem(dataUrl, menuName, isRefresh) {
+    menuName = $.common.escapeHtml(menuName);
     var panelUrl = window.frameElement.getAttribute('data-id'),
     dataIndex = $.common.random(1, 100),
     flag = true;
@@ -540,11 +541,11 @@ function loadJs(file, headElem) {
 // 禁止后退键（Backspace）
 window.onload = function() {
 	document.getElementsByTagName("body")[0].onkeydown = function() {
-		// 获取事件对象  
+		// 获取事件对象
 		var elem = event.relatedTarget || event.srcElement || event.target || event.currentTarget;
-		// 判断按键为backSpace键  
+		// 判断按键为backSpace键
 		if (event.keyCode == 8) {
-			// 判断是否需要阻止按下键盘的事件默认传递  
+			// 判断是否需要阻止按下键盘的事件默认传递
 			var name = elem.nodeName;
 			var className = elem.className;
 			// 屏蔽特定的样式名称

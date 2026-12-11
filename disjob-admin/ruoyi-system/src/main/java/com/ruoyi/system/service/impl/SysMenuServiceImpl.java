@@ -364,6 +364,32 @@ public class SysMenuServiceImpl implements ISysMenuService
         return UserConstants.UNIQUE;
     }
 
+
+    /**
+     * 校验上级菜单是否为自己或自己的子菜单
+     *
+     * @param menu 菜单信息
+     * @return 结果
+     */
+    @Override
+    public boolean checkParentCycle(SysMenu menu)
+    {
+        Long menuId = menu.getMenuId();
+        Long parentId = menu.getParentId();
+        Map<Long, Long> parentMap = menuMapper.selectMenuList(new SysMenu()).stream().collect(Collectors.toMap(SysMenu::getMenuId, SysMenu::getParentId, (v1, v2) -> v1));
+        Set<Long> visited = new HashSet<>();
+        Long currentId = parentId;
+        while (StringUtils.isNotNull(currentId) && visited.add(currentId))
+        {
+            if (menuId.equals(currentId))
+            {
+                return true;
+            }
+            currentId = parentMap.get(currentId);
+        }
+        return false;
+    }
+
     /**
      * 根据父节点的ID获取所有子节点
      *
@@ -371,7 +397,7 @@ public class SysMenuServiceImpl implements ISysMenuService
      * @param parentId 传入的父节点ID
      * @return String
      */
-    public List<SysMenu> getChildPerms(List<SysMenu> list, int parentId)
+    private List<SysMenu> getChildPerms(List<SysMenu> list, int parentId)
     {
         List<SysMenu> returnList = new ArrayList<>();
         for (Iterator<SysMenu> iterator = list.iterator(); iterator.hasNext();)

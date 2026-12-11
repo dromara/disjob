@@ -1,8 +1,7 @@
 package com.ruoyi.framework.aspectj;
 
 import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.filter.Filter;
-import com.alibaba.fastjson2.filter.SimplePropertyPreFilter;
+import com.alibaba.fastjson2.filter.PropertyPreFilter;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.enums.BusinessStatus;
@@ -43,7 +42,7 @@ public class LogAspect
     private static final Logger log = LoggerFactory.getLogger(LogAspect.class);
 
     /** 排除敏感属性字段 */
-    public static final String[] EXCLUDE_PROPERTIES = { "password", "oldPassword", "newPassword", "confirmPassword" };
+    private static final String[] FIXED_EXCLUDES = { "password", "oldPassword", "newPassword", "confirmPassword" };
 
     /** 计算操作消耗时间 */
     private static final ThreadLocal<Long> TIME_THREADLOCAL = new NamedThreadLocal<>("Cost Time");
@@ -147,7 +146,7 @@ public class LogAspect
      * @param operLog 操作日志
      * @throws Exception
      */
-    public void getControllerMethodDescription(JoinPoint joinPoint, Log log, SysOperLog operLog, Object jsonResult) throws Exception
+    private void getControllerMethodDescription(JoinPoint joinPoint, Log log, SysOperLog operLog, Object jsonResult) throws Exception
     {
         // 设置action动作
         operLog.setBusinessType(log.businessType().ordinal());
@@ -196,9 +195,10 @@ public class LogAspect
     /**
      * 忽略敏感属性
      */
-    public Filter excludePropertyPreFilter(String[] excludeParamNames)
+    private PropertyPreFilter excludePropertyPreFilter(String[] extraExcludes)
     {
-        return new SimplePropertyPreFilter(ArrayUtils.addAll(EXCLUDE_PROPERTIES, excludeParamNames));
+        return (writer, source, name) ->
+            !ArrayUtils.contains(FIXED_EXCLUDES, name) && !ArrayUtils.contains(extraExcludes, name);
     }
 
     /**
@@ -215,8 +215,7 @@ public class LogAspect
                 {
                     try
                     {
-                        Object jsonObj = JSON.toJSONString(o, excludePropertyPreFilter(excludeParamNames));
-                        params.append(jsonObj).append(" ");
+                        params.append(JSON.toJSONString(o, excludePropertyPreFilter(excludeParamNames))).append(" ");
                         if (params.length() >= PARAM_MAX_LENGTH)
                         {
                             return StringUtils.substring(params.toString(), 0, PARAM_MAX_LENGTH);
@@ -239,7 +238,7 @@ public class LogAspect
      * @return 如果是需要过滤的对象，则返回true；否则返回false。
      */
     @SuppressWarnings("rawtypes")
-    public boolean isFilterObject(final Object o)
+    private boolean isFilterObject(final Object o)
     {
         Class<?> clazz = o.getClass();
         if (clazz.isArray())

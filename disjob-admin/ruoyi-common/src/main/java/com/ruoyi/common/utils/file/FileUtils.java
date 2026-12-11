@@ -154,8 +154,6 @@ public class FileUtils
 
         // 检查允许下载的文件规则
         return ArrayUtils.contains(MimeTypeUtils.DEFAULT_ALLOWED_EXTENSION, FileTypeUtils.getFileType(resource));
-
-        // 不在允许下载的文件规则
     }
 
     /**
