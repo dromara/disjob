@@ -11,7 +11,7 @@
       parent_job_id,
       child_job_id
     ) VALUES
-    <foreach collection="collection" item="item" separator=",">
+    <foreach collection="records" item="item" separator=",">
     (
       #{item.parentJobId,jdbcType=BIGINT},
       #{item.childJobId,jdbcType=BIGINT}
@@ -28,7 +28,7 @@
   <select id="findByChildJobIds" parameterType="collection" resultType="cn.ponfee.disjob.supervisor.model.SchedDepend">
     SELECT <include refid="Base_Column_List"/>
     FROM sched_depend
-    WHERE child_job_id IN (<foreach collection="collection" separator="," item="cid">#{cid,jdbcType=BIGINT}</foreach>)
+    WHERE child_job_id IN (<foreach collection="childJobIds" separator="," item="cid">#{cid,jdbcType=BIGINT}</foreach>)
   </select>
 
   <delete id="deleteByParentJobId" parameterType="_long">

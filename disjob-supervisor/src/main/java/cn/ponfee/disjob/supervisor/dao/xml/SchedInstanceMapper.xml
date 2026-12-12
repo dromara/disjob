@@ -24,7 +24,7 @@
       retry_attempt,
       workflow_cur_node
     ) VALUES
-    <foreach collection="collection" item="item" separator=",">
+    <foreach collection="records" item="item" separator=",">
     (
       #{item.instanceId,jdbcType=BIGINT},
       #{item.rnstanceId,jdbcType=BIGINT},
@@ -206,7 +206,7 @@
   <select id="queryChildCount" parameterType="collection" resultType="map">
     SELECT pnstance_id AS pnstanceId, count(*) cnt
     FROM sched_instance
-    WHERE pnstance_id IN (<foreach collection="collection" separator="," item="id">#{id,jdbcType=BIGINT}</foreach>)
+    WHERE pnstance_id IN (<foreach collection="pnstanceIds" separator="," item="id">#{id,jdbcType=BIGINT}</foreach>)
     GROUP BY pnstance_id
   </select>
 

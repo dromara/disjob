@@ -14,7 +14,7 @@
       run_status,
       instance_id
     ) VALUES
-    <foreach collection="collection" item="item" separator=",">
+    <foreach collection="records" item="item" separator=",">
     (
       #{item.wnstanceId,jdbcType=BIGINT},
       #{item.preNode,jdbcType=VARCHAR},

@@ -34,7 +34,7 @@ import static cn.ponfee.disjob.common.spring.TransactionUtils.isOneAffectedRow;
  */
 public interface SchedInstanceMapper {
 
-    int insertBatch(List<SchedInstance> instances);
+    int insertBatch(@Param("records") List<SchedInstance> records);
 
     /**
      * Gets sched instance by instance_id
@@ -109,7 +109,7 @@ public interface SchedInstanceMapper {
 
     List<SchedInstance> queryByPnstanceId(long pnstanceId);
 
-    List<Map<String, Object>> queryChildCount(List<Long> pnstanceIds);
+    List<Map<String, Object>> queryChildCount(@Param("pnstanceIds") List<Long> pnstanceIds);
 
     // -------------------------------------------------default methods
 

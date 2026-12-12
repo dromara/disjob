@@ -22,7 +22,7 @@
       execute_status,
       worker
     ) VALUES
-    <foreach collection="collection" item="item" separator=",">
+    <foreach collection="records" item="item" separator=",">
     (
       #{item.taskId,jdbcType=BIGINT},
       #{item.instanceId,jdbcType=BIGINT},

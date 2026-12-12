@@ -24,7 +24,6 @@
 
   <properties>
     <revision>1.0.0-SNAPSHOT</revision>
-    <disjob.version>2.2.7-SNAPSHOT</disjob.version>
 
     <file.encoding>UTF-8</file.encoding>
     <java.version>8</java.version>
@@ -33,6 +32,7 @@
     <maven.compiler.source>${java.version}</maven.compiler.source>
     <maven.compiler.target>${java.version}</maven.compiler.target>
 
+    <disjob.version>2.2.7-SNAPSHOT</disjob.version>
     <spring-boot.version>2.7.18</spring-boot.version>
     <shiro.version>1.13.0</shiro.version>
     <thymeleaf-extras-shiro.version>2.1.0</thymeleaf-extras-shiro.version>

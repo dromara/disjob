@@ -31,7 +31,7 @@ import java.util.Set;
  */
 public interface SchedJobMapper {
 
-    List<SchedJob> findByJobIds(List<Long> jobIds);
+    List<SchedJob> findByJobIds(@Param("jobIds") List<Long> jobIds);
 
     int insert(SchedJob job);
 

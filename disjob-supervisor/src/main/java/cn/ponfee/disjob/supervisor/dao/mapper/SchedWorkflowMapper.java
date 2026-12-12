@@ -28,7 +28,7 @@ import java.util.List;
  */
 public interface SchedWorkflowMapper {
 
-    int insertBatch(List<SchedWorkflow> records);
+    int insertBatch(@Param("records") List<SchedWorkflow> records);
 
     List<SchedWorkflow> findByWnstanceId(long wnstanceId);
 

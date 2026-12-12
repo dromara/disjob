@@ -13,7 +13,7 @@
   <select id="findByJobIds" parameterType="collection" resultType="cn.ponfee.disjob.supervisor.model.SchedJob">
     SELECT <include refid="Base_Column_List"/>
     FROM sched_job
-    WHERE job_id IN (<foreach collection="collection" separator="," item="jobId">#{jobId,jdbcType=BIGINT}</foreach>)
+    WHERE job_id IN (<foreach collection="jobIds" separator="," item="jobId">#{jobId,jdbcType=BIGINT}</foreach>)
       AND is_deleted = 0
   </select>
 

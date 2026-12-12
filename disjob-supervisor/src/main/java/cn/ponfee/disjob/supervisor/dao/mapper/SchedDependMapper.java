@@ -17,6 +17,7 @@
 package cn.ponfee.disjob.supervisor.dao.mapper;
 
 import cn.ponfee.disjob.supervisor.model.SchedDepend;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 import java.util.Set;
@@ -28,11 +29,11 @@ import java.util.Set;
  */
 public interface SchedDependMapper {
 
-    int insertBatch(List<SchedDepend> records);
+    int insertBatch(@Param("records") List<SchedDepend> records);
 
     List<SchedDepend> findByParentJobId(long parentJobId);
 
-    List<SchedDepend> findByChildJobIds(Set<Long> childJobIds);
+    List<SchedDepend> findByChildJobIds(@Param("childJobIds") Set<Long> childJobIds);
 
     int deleteByParentJobId(long parentJobId);
 

@@ -32,7 +32,7 @@ import static cn.ponfee.disjob.common.spring.TransactionUtils.isOneAffectedRow;
  */
 public interface SchedTaskMapper {
 
-    int insertBatch(List<SchedTask> records);
+    int insertBatch(@Param("records") List<SchedTask> records);
 
     SchedTask get(long taskId);
 

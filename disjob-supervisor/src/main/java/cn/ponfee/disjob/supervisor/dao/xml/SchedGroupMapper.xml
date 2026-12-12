@@ -101,8 +101,8 @@
     SELECT `group`
     FROM sched_group
     WHERE is_deleted = 0
-      <if test="_parameter != null and _parameter != ''">
-        AND `group` LIKE #{_parameter}
+      <if test="term!=null and term!=''">
+        AND `group` LIKE #{term}
       </if>
     LIMIT 20
   </select>
