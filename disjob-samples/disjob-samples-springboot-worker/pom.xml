@@ -45,7 +45,7 @@
     <dependency>
       <groupId>de.codecentric</groupId>
       <artifactId>spring-boot-admin-starter-client</artifactId>
-      <version>3.5.11</version>
+      <version>4.2.0</version>
     </dependency>
     -->
   </dependencies>
